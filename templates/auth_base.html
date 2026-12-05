@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">{% endblock %}
+{% block body_class %}auth{% endblock %}
+{% block nav %}{% endblock %}
+{% block main_class %}auth-main{% endblock %}
+{% block content %}
+  <!-- Animated background: moving gradient, floating metric chips, drawing latency trace -->
+  <div class="chips" aria-hidden="true">
+    <span class="chip c1">TTFT</span><span class="chip c2">tokens/s</span>
+    <span class="chip c3">p99</span><span class="chip c4">ms/token</span>
+    <span class="chip c5">latency</span><span class="chip c6">queue</span>
+  </div>
+  <svg class="trace" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true">
+    <polyline points="0,80 60,80 90,76 120,80 150,80 170,20 185,110 200,80 260,80 300,78 330,80 370,80
+                      395,10 410,112 425,80 480,80 520,76 560,80 600,80"/>
+  </svg>
+  <section class="auth-card">
+    <p class="kicker">{{ topic_id }} &middot; Inference Latency Spikes</p>
+    {% block auth_body %}{% endblock %}
+  </section>
+{% endblock %}

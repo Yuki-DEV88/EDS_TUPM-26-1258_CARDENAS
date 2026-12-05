@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "_macros.html" import num, stage_table, preview_table, outlier_table, group_table %}
+{% block title %}Dataset view{% endblock %}
+{% block content %}
+<h1>Dataset and analysis view</h1>
+{% if not results %}
+  <div class="card"><p>No results yet. Go to the <a href="{{ url_for('dashboard') }}">dashboard</a> and press Run analysis.</p></div>
+{% else %}
+<section class="card">
+  <h2>Approved unique filter and comparison groups</h2>
+  <ul class="notes">
+    <li><strong>Filter:</strong> {{ results.meta.filter }}, applied at Stage 3 (after the numeric columns are standardized, before cleaning):
+        {{ results.filter.rows_before }} rows &rarr; {{ results.filter.rows_after }} rows.</li>
+    <li><strong>Comparison groups:</strong> {{ results.meta.comparison_groups|join('  vs  ') }}, assigned from input_length.</li>
+    <li><strong>Source file:</strong> {{ results.meta.source_file }} ({{ results.meta.rows_loaded }} rows).</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Processing stages and row counts</h2>
+  {{ stage_table(results.stages) }}
+</section>
+
+<section class="card">
+  <h2>Cleaning details</h2>
+  {% set c = results.cleaning %}
+  <ul class="notes">
+    <li><strong>Missing values.</strong> TTFT text 'Not-Available' converted to missing in the whole file:
+        {{ results.standardize.missing_marker.ttft_s }} rows. Empty cells and unparseable numbers (all columns):
+        {{ results.standardize.empty_cells.values()|sum }} and {{ results.standardize.conversion_failures.values()|sum }}.
+        Rule: missing TTFT is kept as missing and left out only of TTFT-based results; it is never imputed or set to zero.</li>
+    <li><strong>Duplicates.</strong> {{ c.duplicates_removed }} exact duplicate rows removed (all 8 columns identical).</li>
+    <li><strong>Invalid values (excluded).</strong> {{ c.invalid_excluded }} rows.
+        {% for k, v in c.invalid_reasons.items() %}{{ k }}: {{ v }}{{ '; ' if not loop.last }}{% endfor %}.</li>
+    <li><strong>Conversions.</strong> Latency per generated token = Latency / Token_Count &times; 1000 (derived, ms/token).
+        Prompt group derived from input_length.</li>
+    <li><strong>Consistency checks (no change made).</strong> Tokens-per-Second versus Token_Count / Latency: largest relative
+        difference {{ num(c.tps_vs_tokens_over_latency_max_rel_diff, 3) }} ({{ c.tps_mismatch_over_1pct }} rows differ by more than 1%).
+        Rows where Token_Count differs from output_length: {{ c.token_count_differs_from_output_length }}
+        ({{ c.token_count_below_output_length }} below it).</li>
+    <li><strong>Final row count.</strong> {{ c.rows_out }}.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Cleaned-data preview (first 15 rows)</h2>
+  {{ preview_table(results.preview, 15) }}
+</section>
+
+<section class="card">
+  <h2>Numerical results</h2>
+  <h3>Group comparison</h3>{{ group_table(results.groups) }}
+  <h3>Outlier fences</h3>{{ outlier_table(results.outliers) }}
+  <h3>Flagged rows ({{ results.flagged_rows|length }})</h3>
+  <div class="scroll"><table class="small">
+    <thead><tr><th>library</th><th>input_length</th><th>output_length</th><th>token_count</th><th>ttft_s</th><th>latency_s</th><th>latency_per_token_ms</th></tr></thead>
+    <tbody>{% for r in results.flagged_rows[:40] %}
+      <tr><td>{{ r.library }}</td><td>{{ r.input_length|int }}</td><td>{{ r.output_length|int }}</td><td>{{ r.token_count|int }}</td>
+          <td>{{ num(r.ttft_s) }}</td><td>{{ num(r.latency_s) }}</td><td>{{ num(r.latency_per_token_ms) }}</td></tr>
+    {% endfor %}</tbody></table></div>
+  {% if results.flagged_rows|length > 40 %}<p class="muted">First 40 shown; the full list is in flagged_outliers.csv.</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Download result tables</h2>
+  <ul class="notes">{% for f in results.downloads %}
+    <li><a href="{{ url_for('outputs', kind='tables', filename=f) }}">{{ f }}</a></li>{% endfor %}
+    <li><a href="{{ url_for('outputs', kind='tables', filename='results.json') }}">results.json</a> (everything shown in the app)</li>
+  </ul>
+</section>
+{% endif %}
+{% endblock %}

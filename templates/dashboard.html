@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% from "_macros.html" import num, stage_table, preview_table, descriptive_table, outlier_table, corr_table, group_table, bullets %}
+{% block title %}Research dashboard{% endblock %}
+{% block content %}
+<section class="card">
+  <p class="kicker">Topic ID {{ cfg.TOPIC_ID }}</p>
+  <h1>{{ cfg.PROJECT_TITLE }}</h1>
+  <p><strong>Dataset source:</strong> <a href="{{ cfg.DATASET_URL }}">{{ cfg.DATASET_NAME }}</a><br>
+     <strong>Selected subset (unique filter):</strong> {{ results.meta.filter if results else "Model_Name == '" ~ cfg.FILTER_MODEL ~ "'" }}<br>
+     <strong>Observations analyzed:</strong> {{ results.meta.rows_final if results else 'run the analysis first' }}</p>
+  <form method="post" action="{{ url_for('run_analysis') }}">
+    {{ action_form.hidden_tag() }}
+    <button class="btn" type="submit">{{ 'Refresh results (re-run analysis)' if results else 'Run analysis' }}</button>
+    {% if results %}<span class="muted"> Last run (UTC): {{ results.meta.generated_at_utc }} from {{ results.meta.source_file }}</span>{% endif %}
+  </form>
+</section>
+
+{% if not results %}
+  <div class="card"><p>No results yet. Press <strong>Run analysis</strong> to load the dataset, apply the filter, clean the data,
+  compute the statistics and create the graphs and animations. If the dataset file is missing, the page will tell you how to
+  download it.</p></div>
+{% else %}
+
+<div class="grid four">
+  <div class="stat"><span>{{ results.meta.rows_loaded }}</span>rows loaded</div>
+  <div class="stat"><span>{{ results.filter.rows_after }}</span>rows after filter</div>
+  <div class="stat"><span>{{ results.meta.rows_final }}</span>rows analyzed</div>
+  <div class="stat"><span>{{ results.meta.processing_seconds }} s</span>pipeline time</div>
+</div>
+
+<section class="card">
+  <h2>Cleaning summary</h2>
+  {{ stage_table(results.stages) }}
+  <p class="muted">Missing values after cleaning (not imputed, not replaced by zeros):
+    {% for k, v in results.cleaning.missing_after_cleaning.items() %}{{ k }} = {{ v }}{{ ', ' if not loop.last }}{% endfor %}.
+    Full details are on the <a href="{{ url_for('data_view') }}">Dataset view</a>.</p>
+</section>
+
+<section class="card">
+  <h2>Cleaned-data preview (first 10 rows)</h2>
+  {{ preview_table(results.preview, 10) }}
+</section>
+
+<section class="card">
+  <h2>Descriptive statistics</h2>
+  {{ descriptive_table(results.descriptive) }}
+  <p class="muted">Variance and SD are sample values (ddof = 1). Variance is in squared units; SD is in the variable's own unit.</p>
+  <h3>What it means</h3>{{ bullets(results.interpretation.descriptive) }}
+</section>
+
+<section class="card">
+  <h2>Distribution</h2>
+  <p>Skewness is g1 = m3 / m2<sup>1.5</sup> (population moments). Spread is shown by the range and the IQR in the table above.</p>
+  {{ bullets(results.interpretation.distribution) }}
+</section>
+
+<section class="card">
+  <h2>Outlier assessment (IQR rule)</h2>
+  {{ outlier_table(results.outliers) }}
+  <p class="muted">Rule: flag values below Q1 &minus; 1.5&times;IQR or above Q3 + 1.5&times;IQR. Flagged rows are kept in the data.</p>
+  {{ bullets(results.interpretation.outliers) }}
+</section>
+
+<section class="card">
+  <h2>Correlation</h2>
+  {{ corr_table(results.correlations) }}
+  {{ bullets(results.interpretation.correlation) }}
+</section>
+
+<section class="card">
+  <h2>Group comparison</h2>
+  {{ group_table(results.groups) }}
+  {{ bullets(results.interpretation.groups) }}
+</section>
+
+<section class="card">
+  <h2>Static graphs</h2>
+  {% for f in results.figures %}
+    <figure class="fig">
+      <img src="{{ url_for('outputs', kind='static', filename=f.file) }}" alt="{{ f.title }}">
+      <figcaption>
+        <strong>Figure {{ loop.index }}: {{ f.title }} ({{ f.type }})</strong><br>
+        <em>Question:</em> {{ f.question }}<br>
+        <em>Finding:</em> {{ f.interpretation }}
+      </figcaption>
+    </figure>
+  {% endfor %}
+</section>
+
+<section class="card">
+  <h2>Data animations</h2>
+  <p class="muted">Use the Play / Pause buttons under each animation. Frames are not time: this dataset has no timestamp.</p>
+  {% for a in results.animations %}
+    <figure class="fig">
+      <iframe src="{{ url_for('outputs', kind='animations', filename=a.file) }}" title="{{ a.title }}" loading="lazy"></iframe>
+      <figcaption>
+        <strong>Animation {{ loop.index }}: {{ a.title }}</strong><br>
+        <em>Frame variable:</em> {{ a.frame_variable }}<br>
+        <em>What it shows:</em> {{ a.reveals }}<br>
+        <a href="{{ url_for('outputs', kind='animations', filename=a.file) }}">Open this animation in its own tab</a>
+      </figcaption>
+    </figure>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

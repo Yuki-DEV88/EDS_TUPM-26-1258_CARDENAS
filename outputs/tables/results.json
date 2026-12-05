@@ -1,0 +1,775 @@
+{
+  "meta": {
+    "generated_at_utc": "2026-12-05 16:52:33",
+    "topic_id": "AIP-01",
+    "project_title": "Inference Latency Spikes: Latency Variation Across LLM Serving Libraries and Prompt Lengths",
+    "dataset": "rbgo/llm-inference-benchmark (file LLM-inference-benchmark-3.csv)",
+    "dataset_url": "https://huggingface.co/datasets/rbgo/llm-inference-benchmark",
+    "source_file": "LLM-inference-benchmark-3.csv",
+    "filter": "Model_Name == 'Llama-3.1-8B-Instruct'",
+    "comparison_groups": [
+      "Short prompt (<= 500 tokens)",
+      "Long prompt (>= 1000 tokens)"
+    ],
+    "rows_loaded": 1143,
+    "rows_final": 108,
+    "processing_seconds": 3.313,
+    "timing_scope": "Wall-clock time of run_pipeline() for 1143 loaded rows: load, standardize, filter, clean, analyze, 3 PNG graphs, 2 HTML animations and file export. Excludes Flask request handling and browser rendering.",
+    "warnings": []
+  },
+  "stages": [
+    {
+      "stage": 1,
+      "name": "Load",
+      "rows_in": 1143,
+      "rows_out": 1143,
+      "detail": "All 8 required columns found."
+    },
+    {
+      "stage": 2,
+      "name": "Standardize",
+      "rows_in": 1143,
+      "rows_out": 1143,
+      "detail": "Numeric columns converted. TTFT 'Not-Available' marker -> missing: 429 rows (whole file). Unparseable values: 0."
+    },
+    {
+      "stage": 3,
+      "name": "Filter",
+      "rows_in": 1143,
+      "rows_out": 108,
+      "detail": "Applied after standardizing: Model_Name == 'Llama-3.1-8B-Instruct'."
+    },
+    {
+      "stage": 4,
+      "name": "Clean",
+      "rows_in": 108,
+      "rows_out": 108,
+      "detail": "0 exact duplicates removed; 0 invalid rows excluded; missing TTFT kept (not imputed)."
+    },
+    {
+      "stage": 5,
+      "name": "Analyze",
+      "rows_in": 108,
+      "rows_out": 108,
+      "detail": "Descriptive statistics, skewness, IQR outliers, correlation, group comparison (NumPy)."
+    },
+    {
+      "stage": 6,
+      "name": "Visualize",
+      "rows_in": 108,
+      "rows_out": 108,
+      "detail": "3 static graphs and 2 animations from the same cleaned data."
+    }
+  ],
+  "standardize": {
+    "missing_marker": {
+      "token_count": 0,
+      "ttft_s": 429,
+      "latency_s": 0,
+      "tps": 0,
+      "output_length": 0,
+      "input_length": 0
+    },
+    "empty_cells": {
+      "token_count": 0,
+      "ttft_s": 0,
+      "latency_s": 0,
+      "tps": 0,
+      "output_length": 0,
+      "input_length": 0
+    },
+    "conversion_failures": {
+      "token_count": 0,
+      "ttft_s": 0,
+      "latency_s": 0,
+      "tps": 0,
+      "output_length": 0,
+      "input_length": 0
+    }
+  },
+  "filter": {
+    "filter": "Model_Name == 'Llama-3.1-8B-Instruct'",
+    "rows_before": 1143,
+    "rows_after": 108
+  },
+  "cleaning": {
+    "rows_in": 108,
+    "duplicates_removed": 0,
+    "invalid_reasons": {
+      "Latency missing or <= 0": 0,
+      "Token_Count missing or <= 0": 0,
+      "Tokens-per-Second missing or <= 0": 0,
+      "input_length or output_length missing or <= 0": 0,
+      "TTFT < 0": 0,
+      "TTFT > Latency": 0
+    },
+    "invalid_excluded": 0,
+    "tps_vs_tokens_over_latency_max_rel_diff": 3.204096971474807e-10,
+    "tps_mismatch_over_1pct": 0,
+    "token_count_differs_from_output_length": 100,
+    "token_count_below_output_length": 26,
+    "missing_after_cleaning": {
+      "token_count": 0,
+      "ttft_s": 18,
+      "latency_s": 0,
+      "tps": 0,
+      "output_length": 0,
+      "input_length": 0
+    },
+    "rows_out": 108
+  },
+  "descriptive": [
+    {
+      "mean": 3.508762217037037,
+      "median": 2.745857649,
+      "std": 2.2785726263241983,
+      "variance": 5.191893213433955,
+      "min": 0.439950024,
+      "max": 7.971129661,
+      "range": 7.531179637,
+      "q1": 1.460821736,
+      "q3": 5.7122714624999995,
+      "iqr": 4.2514497265,
+      "skewness": 0.6235886202925129,
+      "n": 108,
+      "note": "",
+      "key": "latency_s",
+      "label": "Latency",
+      "unit": "s"
+    },
+    {
+      "mean": 0.11477008112222223,
+      "median": 0.055073186499999996,
+      "std": 0.1698888977691682,
+      "variance": 0.028862237585222886,
+      "min": 0.017934697,
+      "max": 0.822931631,
+      "range": 0.804996934,
+      "q1": 0.02711263475,
+      "q3": 0.08696115675,
+      "iqr": 0.059848522,
+      "skewness": 2.8169495646399985,
+      "n": 90,
+      "note": "",
+      "key": "ttft_s",
+      "label": "Time to first token (TTFT)",
+      "unit": "s"
+    },
+    {
+      "mean": 71.41482754203705,
+      "median": 72.82627106,
+      "std": 12.536101548166043,
+      "variance": 157.15384202593106,
+      "min": 15.11637246,
+      "max": 89.69262294,
+      "range": 74.57625048000001,
+      "q1": 70.079938,
+      "q3": 76.666352205,
+      "iqr": 6.586414204999997,
+      "skewness": -2.649278267050925,
+      "n": 108,
+      "note": "",
+      "key": "tps",
+      "label": "Tokens-per-Second",
+      "unit": "tokens/s"
+    },
+    {
+      "mean": 15.322681955446091,
+      "median": 13.731314373537735,
+      "std": 8.586428450907722,
+      "variance": 73.72675354255757,
+      "min": 11.14918894366197,
+      "max": 66.15343742857142,
+      "range": 55.00424848490945,
+      "q1": 13.043546533433133,
+      "q3": 14.26945316986999,
+      "iqr": 1.2259066364368572,
+      "skewness": 5.286748290922981,
+      "n": 108,
+      "note": "",
+      "key": "latency_per_token_ms",
+      "label": "Latency per generated token (derived)",
+      "unit": "ms/token"
+    }
+  ],
+  "outliers": [
+    {
+      "n": 90,
+      "q1": 0.02711263475,
+      "q3": 0.08696115675,
+      "iqr": 0.059848522,
+      "lower_fence": -0.06266014824999999,
+      "upper_fence": 0.17673393975,
+      "flagged": 13,
+      "pct": 14.444444444444445,
+      "note": "",
+      "key": "ttft_s",
+      "label": "Time to first token (TTFT)",
+      "unit": "s"
+    },
+    {
+      "n": 108,
+      "q1": 13.043546533433133,
+      "q3": 14.26945316986999,
+      "iqr": 1.2259066364368572,
+      "lower_fence": 11.204686578777848,
+      "upper_fence": 16.108313124525274,
+      "flagged": 11,
+      "pct": 10.185185185185185,
+      "note": "",
+      "key": "latency_per_token_ms",
+      "label": "Latency per generated token (derived)",
+      "unit": "ms/token"
+    }
+  ],
+  "correlations": [
+    {
+      "x": "input_length",
+      "y": "ttft_s",
+      "n": 90,
+      "pearson": 0.7736373242136141,
+      "spearman": 0.6209449902613163,
+      "note": "",
+      "x_label": "Input length",
+      "x_unit": "tokens",
+      "y_label": "Time to first token (TTFT)",
+      "y_unit": "s"
+    },
+    {
+      "x": "input_length",
+      "y": "latency_per_token_ms",
+      "n": 108,
+      "pearson": 0.5003192866954845,
+      "spearman": 0.5784163697984235,
+      "note": "",
+      "x_label": "Input length",
+      "x_unit": "tokens",
+      "y_label": "Latency per generated token (derived)",
+      "y_unit": "ms/token"
+    }
+  ],
+  "groups": {
+    "rows": [
+      {
+        "group": "Short prompt (<= 500 tokens)",
+        "n_rows": 72,
+        "key": "ttft_s",
+        "label": "Time to first token (TTFT)",
+        "unit": "s",
+        "n": 60,
+        "mean": 0.04748043193333333,
+        "median": 0.031217982000000002,
+        "std": 0.027873323765503572
+      },
+      {
+        "group": "Short prompt (<= 500 tokens)",
+        "n_rows": 72,
+        "key": "latency_per_token_ms",
+        "label": "Latency per generated token (derived)",
+        "unit": "ms/token",
+        "n": 72,
+        "mean": 13.24986971022786,
+        "median": 13.393041192396424,
+        "std": 0.8952493210282886
+      },
+      {
+        "group": "Long prompt (>= 1000 tokens)",
+        "n_rows": 36,
+        "key": "ttft_s",
+        "label": "Time to first token (TTFT)",
+        "unit": "s",
+        "n": 30,
+        "mean": 0.2493493795,
+        "median": 0.14246641300000001,
+        "std": 0.2426775423141116
+      },
+      {
+        "group": "Long prompt (>= 1000 tokens)",
+        "n_rows": 36,
+        "key": "latency_per_token_ms",
+        "label": "Latency per generated token (derived)",
+        "unit": "ms/token",
+        "n": 36,
+        "mean": 19.46830644588255,
+        "median": 14.971802673613158,
+        "std": 14.0446260520656
+      }
+    ],
+    "unassigned_rows": 0
+  },
+  "interpretation": {
+    "descriptive": [
+      "Latency (n = 108): typical value (median) 2.75 s, sample SD 2.28 s. The mean is 27.8% above the median, so a few large values pull the mean up.",
+      "Time to first token (TTFT) (n = 90): typical value (median) 0.0551 s, sample SD 0.17 s. The mean is 108.4% above the median, so a few large values pull the mean up.",
+      "Tokens-per-Second (n = 108): typical value (median) 72.8 tokens/s, sample SD 12.5 tokens/s. The mean is 1.9% below the median, so mean and median are close.",
+      "Latency per generated token (derived) (n = 108): typical value (median) 13.7 ms/token, sample SD 8.59 ms/token. The mean is 11.6% above the median, so a few large values pull the mean up."
+    ],
+    "distribution": [
+      "Latency: skewness g1 = 0.62 (right-skewed (long tail of large values)); range 7.53 s, IQR 4.25 s.",
+      "Time to first token (TTFT): skewness g1 = 2.82 (right-skewed (long tail of large values)); range 0.805 s, IQR 0.0598 s.",
+      "Tokens-per-Second: skewness g1 = -2.65 (left-skewed (long tail of small values)); range 74.6 tokens/s, IQR 6.59 tokens/s.",
+      "Latency per generated token (derived): skewness g1 = 5.29 (right-skewed (long tail of large values)); range 55 ms/token, IQR 1.23 ms/token."
+    ],
+    "outliers": [
+      "Time to first token (TTFT): 13 of 90 observations (14.4%) fall outside [-0.0627, 0.177] s. A flag is only a statistical signal; the dataset does not say whether such rows reflect an operating event, a measurement issue, or valid variation.",
+      "Latency per generated token (derived): 11 of 108 observations (10.2%) fall outside [11.2, 16.1] ms/token. A flag is only a statistical signal; the dataset does not say whether such rows reflect an operating event, a measurement issue, or valid variation."
+    ],
+    "correlation": [
+      "Time to first token (TTFT) vs Input length (n = 90 pairs): Pearson r = 0.77, Spearman rho = 0.62. The rank correlation is moderate: Time to first token (TTFT) generally increases as Input length rises. Spearman is preferred when the trend is monotonic but not a straight line. This is an association in the observed rows, not proof of cause.",
+      "Latency per generated token (derived) vs Input length (n = 108 pairs): Pearson r = 0.50, Spearman rho = 0.58. The rank correlation is moderate: Latency per generated token (derived) generally increases as Input length rises. Spearman is preferred when the trend is monotonic but not a straight line. This is an association in the observed rows, not proof of cause."
+    ],
+    "groups": [
+      "Time to first token (TTFT): median 0.0312 s for the short-prompt group (n = 60) vs 0.142 s for the long-prompt group (n = 30), a ratio of 4.56. The comparison covers only the observed filtered rows.",
+      "Latency per generated token (derived): median 13.4 ms/token for the short-prompt group (n = 72) vs 15 ms/token for the long-prompt group (n = 36), a ratio of 1.12. The comparison covers only the observed filtered rows."
+    ]
+  },
+  "preview": [
+    {
+      "token_count": 101,
+      "ttft_s": 0.02768365,
+      "latency_s": 1.313954247,
+      "tps": 76.86721226,
+      "output_length": 100,
+      "input_length": 100,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.00944799009901,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 101,
+      "ttft_s": 0.029221524,
+      "latency_s": 1.335359895,
+      "tps": 75.63504069,
+      "output_length": 100,
+      "input_length": 200,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.221385099009902,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 101,
+      "ttft_s": 0.025186816,
+      "latency_s": 1.336378639,
+      "tps": 75.57738283,
+      "output_length": 100,
+      "input_length": 20,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.231471673267327,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 101,
+      "ttft_s": 0.0554551,
+      "latency_s": 1.350294787,
+      "tps": 74.79848176,
+      "output_length": 100,
+      "input_length": 500,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.369255316831682,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 101,
+      "ttft_s": 0.082167031,
+      "latency_s": 1.397811933,
+      "tps": 72.25578607,
+      "output_length": 100,
+      "input_length": 1000,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.839722108910891,
+      "prompt_group": "Long prompt (>= 1000 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 101,
+      "ttft_s": 0.359755225,
+      "latency_s": 1.700864324,
+      "tps": 59.38157358,
+      "output_length": 100,
+      "input_length": 5000,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 16.840240831683168,
+      "prompt_group": "Long prompt (>= 1000 tokens)",
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "token_count": 201,
+      "ttft_s": 0.023182524,
+      "latency_s": 2.592285965,
+      "tps": 77.53774187,
+      "output_length": 200,
+      "input_length": 20,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 12.896945099502487,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 201,
+      "ttft_s": 0.026340465,
+      "latency_s": 2.616923252,
+      "tps": 76.807755,
+      "output_length": 200,
+      "input_length": 100,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.019518666666665,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 201,
+      "ttft_s": 0.029399877,
+      "latency_s": 2.628855812,
+      "tps": 76.45911924,
+      "output_length": 200,
+      "input_length": 200,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.07888463681592,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 201,
+      "ttft_s": 0.054691273,
+      "latency_s": 2.658280427,
+      "tps": 75.61279012,
+      "output_length": 200,
+      "input_length": 500,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.225275756218904,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 201,
+      "ttft_s": 0.081364394,
+      "latency_s": 2.724123124,
+      "tps": 73.78521119,
+      "output_length": 200,
+      "input_length": 1000,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.552851363184079,
+      "prompt_group": "Long prompt (>= 1000 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 201,
+      "ttft_s": 0.359562255,
+      "latency_s": 3.055499384,
+      "tps": 65.7830275,
+      "output_length": 200,
+      "input_length": 5000,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 15.201489472636815,
+      "prompt_group": "Long prompt (>= 1000 tokens)",
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 354,
+      "ttft_s": 0.023304701,
+      "latency_s": 4.620406448,
+      "tps": 76.61663622,
+      "output_length": 500,
+      "input_length": 20,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.051995615819209,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 501,
+      "ttft_s": 0.027080746,
+      "latency_s": 6.538829467,
+      "tps": 76.61921794,
+      "output_length": 500,
+      "input_length": 100,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.051555822355288,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "token_count": 501,
+      "ttft_s": 0.030551346,
+      "latency_s": 6.540079132,
+      "tps": 76.6045777,
+      "output_length": 500,
+      "input_length": 200,
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "latency_per_token_ms": 13.054050163672654,
+      "prompt_group": "Short prompt (<= 500 tokens)",
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": false
+    }
+  ],
+  "flagged_rows": [
+    {
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 100,
+      "token_count": 101,
+      "ttft_s": 0.359755225,
+      "latency_s": 1.700864324,
+      "latency_per_token_ms": 16.840240831683168,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 200,
+      "token_count": 201,
+      "ttft_s": 0.359562255,
+      "latency_s": 3.055499384,
+      "latency_per_token_ms": 15.201489472636815,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "library": "vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 500,
+      "token_count": 501,
+      "ttft_s": 0.359823873,
+      "latency_s": 7.118788438,
+      "latency_per_token_ms": 14.209158558882235,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "library": "TGI",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 100,
+      "token_count": 101,
+      "ttft_s": 0.37922292,
+      "latency_s": 1.688171252,
+      "latency_per_token_ms": 16.71456685148515,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "TGI",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 200,
+      "token_count": 201,
+      "ttft_s": 0.376567657,
+      "latency_s": 3.008813461,
+      "latency_per_token_ms": 14.969221199004975,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "library": "TGI",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 500,
+      "token_count": 501,
+      "ttft_s": 0.378464277,
+      "latency_s": 6.975197311,
+      "latency_per_token_ms": 13.92254952295409,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "library": "DeepSpeed-MII",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 100,
+      "token_count": 7,
+      "ttft_s": 0.443740873,
+      "latency_s": 0.463074062,
+      "latency_per_token_ms": 66.15343742857142,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "DeepSpeed-MII",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 200,
+      "token_count": 7,
+      "ttft_s": 0.420810797,
+      "latency_s": 0.439950024,
+      "latency_per_token_ms": 62.850003428571426,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "DeepSpeed-MII",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 500,
+      "token_count": 7,
+      "ttft_s": 0.425935683,
+      "latency_s": 0.449512645,
+      "latency_per_token_ms": 64.21609214285715,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "CTranslate2",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 1000,
+      "output_length": 200,
+      "token_count": 201,
+      "ttft_s": 0.206133422,
+      "latency_s": 3.154890198,
+      "latency_per_token_ms": 15.695971134328357,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": false
+    },
+    {
+      "library": "CTranslate2",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 100,
+      "token_count": 101,
+      "ttft_s": 0.818576558,
+      "latency_s": 2.671464617,
+      "latency_per_token_ms": 26.450144722772276,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "CTranslate2",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 200,
+      "token_count": 201,
+      "ttft_s": 0.822880296,
+      "latency_s": 4.623503953,
+      "latency_per_token_ms": 23.00250722885572,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "CTranslate2",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 500,
+      "token_count": 375,
+      "ttft_s": 0.822931631,
+      "latency_s": 7.971129661,
+      "latency_per_token_ms": 21.256345762666665,
+      "flag_ttft_s": true,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "TensorRT-LLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 20,
+      "output_length": 500,
+      "token_count": 497,
+      "ttft_s": null,
+      "latency_s": 5.541146905,
+      "latency_per_token_ms": 11.14918894366197,
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "TensorRT-LLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 100,
+      "token_count": 97,
+      "ttft_s": null,
+      "latency_s": 1.653130758,
+      "latency_per_token_ms": 17.04258513402062,
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": true
+    },
+    {
+      "library": "Triton-vLLM",
+      "model": "Llama-3.1-8B-Instruct",
+      "input_length": 5000,
+      "output_length": 100,
+      "token_count": 108,
+      "ttft_s": 0.030942303,
+      "latency_s": 1.826762781,
+      "latency_per_token_ms": 16.914470194444444,
+      "flag_ttft_s": false,
+      "flag_latency_per_token_ms": true
+    }
+  ],
+  "figures": [
+    {
+      "file": "fig1_latency_per_token_histogram.png",
+      "type": "Histogram",
+      "title": "Distribution of latency per generated token",
+      "question": "How is per-token latency distributed, and where does the spike region begin?",
+      "interpretation": "Most observations sit near the median; 11 of 108 lie above the IQR upper fence of 16.1 ms/token."
+    },
+    {
+      "file": "fig2_ttft_by_input_length_boxplot.png",
+      "type": "Boxplot",
+      "title": "TTFT by input length",
+      "question": "How does time to first token change as the prompt gets longer?",
+      "interpretation": "Each box summarizes the rows that have a TTFT value for that input length; rows with TTFT 'Not-Available' are not drawn."
+    },
+    {
+      "file": "fig3_latency_per_token_vs_input_length_scatter.png",
+      "type": "Scatter plot",
+      "title": "Latency per token vs input length",
+      "question": "Does per-token latency rise with input length for every serving library?",
+      "interpretation": "Spearman rho = 0.58 over 108 rows. Compare the library colors at the largest input length to see which ones rise most."
+    }
+  ],
+  "animations": [
+    {
+      "file": "anim1_latency_by_library_per_input_length.html",
+      "title": "Mean latency per token by library, one frame per input length",
+      "frame_variable": "input_length (tokens): each frame is one input length (category frames, not time)",
+      "reveals": "How the per-token latency of each serving library changes as the prompt grows. The y-axis is fixed, so bar heights can be compared between frames."
+    },
+    {
+      "file": "anim2_cumulative_ttft_vs_latency_per_token.html",
+      "title": "Cumulative TTFT vs latency per token",
+      "frame_variable": "input-length stage (tokens): each frame adds the observations whose input length is up to that stage (cumulative observation frames, not time)",
+      "reveals": "Whether long-prompt observations form a separate high-TTFT / high-per-token-latency region. Rows without a TTFT value cannot be plotted. Axes are fixed."
+    }
+  ],
+  "downloads": [
+    "descriptive_statistics.csv",
+    "correlations.csv",
+    "group_comparison.csv",
+    "flagged_outliers.csv"
+  ]
+}

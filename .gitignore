@@ -1,0 +1,9 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+instance/
+.env
+*.db
+# Original dataset: license unknown, so it is not committed (see README for download)
+data/LLM-inference-benchmark-3.csv

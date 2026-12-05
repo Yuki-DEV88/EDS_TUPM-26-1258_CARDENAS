@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Methodology{% endblock %}
+{% block content %}
+<h1>About and methodology</h1>
+
+<section class="card">
+  <h2>Dataset source</h2>
+  <ul class="notes">
+    <li><strong>Dataset:</strong> <a href="{{ cfg.DATASET_URL }}">{{ cfg.DATASET_NAME }}</a> on Hugging Face (provider account: rbgo).</li>
+    <li><strong>License:</strong> {{ cfg.LICENSE_NOTE }}</li>
+    <li><strong>What the table contains:</strong> one row per benchmark configuration: serving library, model name, input length,
+        requested output length, and the reported Token_Count, TTFT, Latency and Tokens-per-Second. The file has no timestamp
+        and no request ID, so the rows are not a time series.</li>
+    <li><strong>Provenance caveat:</strong> the dataset page has no dataset card, so it does not say how, on what hardware, or whether
+        the values were measured or produced another way. Units are not documented either; this project
+        <em>assumes</em> seconds for TTFT and Latency, tokens for lengths and counts, and tokens per second for throughput.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Variables and definitions</h2>
+  <ul class="notes">
+    <li><strong>Latency (s):</strong> total reported time for the request. In the rows checked, Tokens-per-Second equals
+        Token_Count / Latency, so Latency covers the whole generation including the wait for the first token. The dataset does not say
+        whether queuing or preprocessing is included, so this project does not claim either.</li>
+    <li><strong>TTFT (s):</strong> time to first token. Some rows contain the text 'Not-Available' instead of a number.</li>
+    <li><strong>Latency per generated token (ms/token):</strong> derived estimate, Latency / Token_Count &times; 1000. It lets requests with
+        different output lengths be compared. Token_Count is sometimes lower than the requested output_length (the model stopped early).</li>
+    <li><strong>Unique filter:</strong> Model_Name == '{{ cfg.FILTER_MODEL }}'. This keeps one model so that serving libraries are compared on the
+        same model. It must be approved by the instructor, and it can be changed in <code>analysis/config.py</code>.</li>
+    <li><strong>Comparison groups:</strong> {{ cfg.GROUP_SHORT }} versus {{ cfg.GROUP_LONG }}.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Processing steps</h2>
+  <ol class="notes">
+    <li>Load the CSV and check that the 8 required columns exist.</li>
+    <li>Standardize: convert numbers, turn 'Not-Available' into missing, count conversion failures.</li>
+    <li>Filter with the unique filter.</li>
+    <li>Clean: remove exact duplicates, exclude invalid rows (non-positive latency, TTFT greater than latency, ...), keep missing TTFT as missing.</li>
+    <li>Analyze with NumPy: count, mean, median, sample SD and variance, skewness, range, IQR, IQR-rule outliers, Pearson and Spearman correlation, group comparison.</li>
+    <li>Visualize: three static graphs and two animations built from the same cleaned rows.</li>
+    <li>Present in the protected Flask pages. 8. Export cleaned data, tables, graphs and animations to <code>data/</code> and <code>outputs/</code>.</li>
+  </ol>
+  {% if results %}<p class="muted">Last measured pipeline time: {{ results.meta.processing_seconds }} s. {{ results.meta.timing_scope }}</p>{% endif %}
+</section>
+
+<section class="card">
+  <h2>Application features</h2>
+  <p>Sign up with email validation and password hashing, sign in with Flask-Login, CSRF-protected forms, protected dashboard and downloads,
+     a POST-only sign out with an animated confirmation page, and a Run analysis button that regenerates every result.</p>
+</section>
+
+<section class="card">
+  <h2>Limitations</h2>
+  <ul class="notes">
+    <li>The rows are benchmark configurations, not individual user requests, so this is not a study of real request spikes.</li>
+    <li>Statistical outliers are not automatically faults. The dataset does not describe hardware, load, batching or repeated runs.</li>
+    <li>Results describe the filtered rows only and do not show that one library is better in general.</li>
+    <li>Animation frames are groups (input length), never time.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Relation to the research paper</h2>
+  <p>The IEEE paper must use the same filtered subset, definitions and numbers shown in this application (see <code>outputs/tables/</code>).</p>
+</section>
+{% endblock %}

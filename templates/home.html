@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Home{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="kicker">Topic ID {{ cfg.TOPIC_ID }} &middot; {{ cfg.PILLAR }}</p>
+  <h1>{{ cfg.PROJECT_TITLE }}</h1>
+  <p class="lead">Computer Programming 1 final project: an engineering data analytics web application.</p>
+  <p>
+    {% if current_user.is_authenticated %}
+      <a class="btn" href="{{ url_for('dashboard') }}">Open the research dashboard</a>
+    {% else %}
+      <a class="btn" href="{{ url_for('login') }}">Sign in</a>
+      <a class="btn secondary" href="{{ url_for('register') }}">Sign up</a>
+    {% endif %}
+  </p>
+</section>
+
+<div class="grid two">
+  <div class="card">
+    <h2>Engineering problem</h2>
+    <p>When an AI model answers a request, the time it takes is not constant. Some requests are much slower
+       than others (latency spikes), and the first token can take noticeably longer to appear when the prompt is
+       long. This project studies how request latency and time to first token (TTFT) vary across LLM serving
+       libraries and prompt lengths for one model, using a public benchmark table.</p>
+  </div>
+  <div class="card">
+    <h2>Application purpose</h2>
+    <p>Registered users sign in, run a reproducible Python pipeline on the approved dataset, and read the
+       statistics, three static graphs and two playable animations, each with a short interpretation.
+       The findings are limited to the benchmark rows analyzed; see the Methodology page.</p>
+  </div>
+</div>
+{% endblock %}

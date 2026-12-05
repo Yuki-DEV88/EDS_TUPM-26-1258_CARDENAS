@@ -1,0 +1,17 @@
+{% extends "auth_base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth_body %}
+  <h1>Sign in</h1>
+  <form method="post" novalidate>
+    {{ form.hidden_tag() }}
+    <label for="email">Email</label>
+    {{ form.email(id="email", autofocus=true, autocomplete="email") }}
+    {% for e in form.email.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+    <label for="password">Password</label>
+    {{ form.password(id="password", autocomplete="current-password") }}
+    {% for e in form.password.errors %}<p class="field-error">{{ e }}</p>{% endfor %}
+    {{ form.submit(class="btn wide") }}
+  </form>
+  <p class="alt">New here? <a href="{{ url_for('register') }}">Create an account</a> &middot;
+     <a href="{{ url_for('home') }}">Home</a></p>
+{% endblock %}

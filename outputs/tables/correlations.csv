@@ -1,0 +1,3 @@
+x,y,n,pearson,spearman,note,x_label,x_unit,y_label,y_unit
+input_length,ttft_s,90,0.7736373242136141,0.6209449902613163,,Input length,tokens,Time to first token (TTFT),s
+input_length,latency_per_token_ms,108,0.5003192866954845,0.5784163697984235,,Input length,tokens,Latency per generated token (derived),ms/token

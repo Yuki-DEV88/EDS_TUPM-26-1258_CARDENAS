@@ -1,0 +1,89 @@
+{% macro num(v, d=4) %}{% if v is none %}n/a{% else %}{{ ('%.' ~ d ~ 'g')|format(v) }}{% endif %}{% endmacro %}
+
+{% macro stage_table(stages) %}
+<table>
+  <thead><tr><th>Stage</th><th>Name</th><th>Rows in</th><th>Rows out</th><th>What happened</th></tr></thead>
+  <tbody>
+  {% for s in stages %}
+    <tr><td>{{ s.stage }}</td><td>{{ s.name }}</td><td>{{ s.rows_in }}</td><td>{{ s.rows_out }}</td><td>{{ s.detail }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro preview_table(rows, limit=10) %}
+<div class="scroll">
+<table class="small">
+  <thead><tr>
+    <th>library</th><th>model</th><th>input_length (tokens)</th><th>output_length (tokens)</th>
+    <th>token_count</th><th>ttft_s (s)</th><th>latency_s (s)</th><th>tps (tokens/s)</th>
+    <th>latency_per_token_ms (ms/token)</th><th>prompt_group</th>
+  </tr></thead>
+  <tbody>
+  {% for r in rows[:limit] %}
+    <tr><td>{{ r.library }}</td><td>{{ r.model }}</td><td>{{ r.input_length|int }}</td><td>{{ r.output_length|int }}</td>
+        <td>{{ r.token_count|int }}</td><td>{{ num(r.ttft_s) }}</td><td>{{ num(r.latency_s) }}</td>
+        <td>{{ num(r.tps) }}</td><td>{{ num(r.latency_per_token_ms) }}</td><td>{{ r.prompt_group }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro descriptive_table(rows) %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Variable (unit)</th><th>n</th><th>Mean</th><th>Median</th><th>SD (sample)</th>
+    <th>Variance (unit&sup2;)</th><th>Skewness</th><th>Min</th><th>Max</th><th>Range</th><th>IQR</th></tr></thead>
+  <tbody>
+  {% for d in rows %}
+    <tr><td>{{ d.label }} ({{ d.unit }})</td><td>{{ d.n }}</td><td>{{ num(d.mean) }}</td><td>{{ num(d.median) }}</td>
+        <td>{{ num(d.std) }}</td><td>{{ num(d.variance) }}</td><td>{{ num(d.skewness, 3) }}</td>
+        <td>{{ num(d.min) }}</td><td>{{ num(d.max) }}</td><td>{{ num(d.range) }}</td><td>{{ num(d.iqr) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro outlier_table(rows) %}
+<table>
+  <thead><tr><th>Variable (unit)</th><th>n</th><th>Q1</th><th>Q3</th><th>Lower fence</th><th>Upper fence</th><th>Flagged</th><th>%</th></tr></thead>
+  <tbody>
+  {% for o in rows %}
+    <tr><td>{{ o.label }} ({{ o.unit }})</td><td>{{ o.n }}</td><td>{{ num(o.q1) }}</td><td>{{ num(o.q3) }}</td>
+        <td>{{ num(o.lower_fence) }}</td><td>{{ num(o.upper_fence) }}</td>
+        <td>{{ o.flagged if o.flagged is not none else 'n/a' }}</td><td>{{ num(o.pct, 3) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro corr_table(rows) %}
+<table>
+  <thead><tr><th>Pair</th><th>n pairs</th><th>Pearson r</th><th>Spearman rho</th><th>Note</th></tr></thead>
+  <tbody>
+  {% for c in rows %}
+    <tr><td>{{ c.y_label }} vs {{ c.x_label }}</td><td>{{ c.n }}</td><td>{{ num(c.pearson, 3) }}</td>
+        <td>{{ num(c.spearman, 3) }}</td><td>{{ c.note }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endmacro %}
+
+{% macro group_table(groups) %}
+<table>
+  <thead><tr><th>Group</th><th>Rows in group</th><th>Variable (unit)</th><th>n with value</th><th>Mean</th><th>Median</th><th>SD (sample)</th></tr></thead>
+  <tbody>
+  {% for g in groups.rows %}
+    <tr><td>{{ g.group }}</td><td>{{ g.n_rows }}</td><td>{{ g.label }} ({{ g.unit }})</td><td>{{ g.n }}</td>
+        <td>{{ num(g.mean) }}</td><td>{{ num(g.median) }}</td><td>{{ num(g.std) }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if groups.unassigned_rows %}<p class="muted">{{ groups.unassigned_rows }} row(s) fall between the two groups and are not compared.</p>{% endif %}
+{% endmacro %}
+
+{% macro bullets(items) %}
+<ul class="notes">{% for t in items %}<li>{{ t }}</li>{% endfor %}</ul>
+{% endmacro %}

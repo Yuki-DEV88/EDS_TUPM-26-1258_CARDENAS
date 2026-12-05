@@ -1,0 +1,5 @@
+group,n_rows,key,label,unit,n,mean,median,std
+Short prompt (<= 500 tokens),72,ttft_s,Time to first token (TTFT),s,60,0.04748043193333333,0.031217982000000002,0.027873323765503572
+Short prompt (<= 500 tokens),72,latency_per_token_ms,Latency per generated token (derived),ms/token,72,13.24986971022786,13.393041192396424,0.8952493210282886
+Long prompt (>= 1000 tokens),36,ttft_s,Time to first token (TTFT),s,30,0.2493493795,0.14246641300000001,0.2426775423141116
+Long prompt (>= 1000 tokens),36,latency_per_token_ms,Latency per generated token (derived),ms/token,36,19.46830644588255,14.971802673613158,14.0446260520656
