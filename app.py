@@ -33,7 +33,7 @@ else:
     INSTANCE_DIR = BASE_DIR / "instance"
 
 INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
-
+    
 
 
 def get_secret_key():
