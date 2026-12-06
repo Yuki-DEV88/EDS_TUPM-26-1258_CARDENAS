@@ -22,9 +22,18 @@ try:                                   # optional: read SECRET_KEY from a local 
 except ImportError:
     pass
 
+import os
+from pathlib import Path
+
 BASE_DIR = Path(__file__).resolve().parent
-INSTANCE_DIR = BASE_DIR / "instance"
-INSTANCE_DIR.mkdir(exist_ok=True)
+
+if os.environ.get("VERCEL"):
+    INSTANCE_DIR = Path("/tmp/instance")
+else:
+    INSTANCE_DIR = BASE_DIR / "instance"
+
+INSTANCE_DIR.mkdir(parents=True, exist_ok=True)
+
 
 
 def get_secret_key():
